@@ -1,0 +1,57 @@
+<div class="container">
+  <h2>Lista de Compras</h2>
+
+  <!-- Adicionar produto -->
+  <div class="add-produto">
+    <input
+      type="number"
+      min="1"
+      [(ngModel)]="novaQuantidade"
+      class="qtd-input"
+      (keyup.enter)="adicionarProduto()"
+    />
+
+    <input
+      type="text"
+      placeholder="Nome do produto"
+      [(ngModel)]="novoProduto"
+      maxlength="40"
+      (keyup.enter)="adicionarProduto()"
+      class="nome-input"
+    />
+
+    <button (click)="adicionarProduto()">Adicionar</button>
+    <button class="limpar" (click)="limparLista()">Limpar</button>
+  </div>
+
+  <!-- Lista só com o id para exportação -->
+  <div id="lista-pdf">
+    <ul>
+      <li *ngFor="let produto of produtos; let i = index">
+        <span class="quantidade">
+          {{ produto.quantidade }}
+        </span>
+
+        <span
+          class="nome-produto"
+          [class.riscado]="produto.concluido"
+        >
+          {{ produto.nome }}
+        </span>
+
+        <button
+          class="lixeira"
+          (click)="removerProduto(i)"
+          title="Remover produto"
+        >
+          🗑️
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Botão fora da lista -->
+  <button class="exportar" (click)="exportarPDF()">
+    Exportar PDF
+  </button>
+</div>

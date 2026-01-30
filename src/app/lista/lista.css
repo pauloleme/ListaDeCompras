@@ -1,0 +1,182 @@
+/* Container principal */
+.container {
+  background-color: #f9f9f9;  /* fundo clarinho */
+  padding: 24px;
+  border-radius: 10px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  max-width: 500px;
+  margin: 40px auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+}
+
+/* Título */
+h2 {
+  color: #333;
+  font-weight: 700;
+  margin-bottom: 20px;
+  letter-spacing: 1.2px;
+}
+
+/* Form de adicionar produtos */
+.add-produto {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  width: 100%;
+  justify-content: center;
+}
+
+.qtd-input {
+  width: 70px;
+  padding: 10px 12px;
+  text-align: center;
+  border: 1.5px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  transition: border-color 0.3s ease;
+  outline-offset: 2px;
+}
+
+.nome-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1.5px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  transition: border-color 0.3s ease;
+  outline-offset: 2px;
+}
+
+.qtd-input:focus,
+.nome-input:focus {
+  border-color: #626b75;
+  outline: none;
+}
+
+/* Botões Adicionar e Limpar */
+.add-produto button {
+  padding: 10px 18px;
+  background-color: #4a90e2;
+  border: none;
+  color: white;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  white-space: nowrap;
+}
+
+.add-produto button:hover {
+  background-color: #357ABD;
+}
+
+.limpar {
+  margin-left: 12px;
+}
+
+/* Container da lista exportável */
+#lista-pdf {
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* Lista */
+ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* Cada item da lista */
+li {
+  display: grid;
+  grid-template-columns: 50px 1fr 40px;
+  align-items: center;
+  height: 50px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  column-gap: 12px;
+  border-bottom: 1px solid #ddd;
+  transition: background-color 0.3s ease;
+}
+
+li:hover {
+  background-color: #f0f7ff;
+}
+
+/* Quantidade */
+.quantidade {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 28px;
+  background-color: #e7e7e7;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #555454;
+}
+
+/* Nome do produto */
+.nome-produto {
+  display: inline-block;
+  width: 40ch;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 16px;
+  color: #333;
+}
+
+/* Produto concluído */
+.riscado {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Botão lixeira */
+.lixeira {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  color: #a33;
+  transition: color 0.3s ease;
+}
+
+.lixeira:hover {
+  color: #e00;
+}
+
+/* Botão exportar */
+.exportar {
+  margin-top: 30px;
+  width: 50%;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  align-self: center;
+}
+
+.exportar:hover {
+  background-color: #357ABD;
+}
+
+/* Ocultar lixeira na exportação PDF */
+@media print {
+  .lixeira {
+    display: none !important;
+  }
+}
