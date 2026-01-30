@@ -1,5 +1,11 @@
 # ListaDeCompra
 
+This project was created as I started studying Angular. I mainly used Copilot to help me, especially with the CSS, hahaha!
+
+I hope you enjoy it (and yes, it’s possible to export to PDF).
+
+Just run npm install and you can create a shopping list :)
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.2.
 
 ## Development server
